@@ -1,0 +1,42 @@
+name: Garden alerts
+
+on:
+  schedule:
+    - cron: "15 10 * * *"   # every day ~6:15am EDT / 5:15am EST
+  workflow_dispatch:         # adds a "Run workflow" button for testing
+    inputs:
+      send_test:
+        description: "Send a test email even if nothing is due"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write            # lets it save state.json (so alerts aren't repeated)
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Check forecast and send alerts
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          PLANTINGS_CSV_URL: ${{ secrets.PLANTINGS_CSV_URL }}
+          SEND_TEST: ${{ inputs.send_test }}
+        run: python garden_alerts.py
+
+      - name: Remember which alerts were sent
+        run: |
+          git config user.name "garden-bot"
+          git config user.email "garden-bot@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "Update alert state" && git push)
