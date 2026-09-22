@@ -1,0 +1,168 @@
+# ============================================================
+#  GARDEN ALERT RULES  -  this is the only file you edit.
+#  Dates are "MM-DD". Temperatures are Fahrenheit.
+#  Lines starting with # are notes and are ignored.
+#  Keep the indentation (spaces) exactly as you see it.
+# ============================================================
+
+location:
+  name: Upperco, MD
+  latitude: 39.59       # replace with your exact spot (see instructions)
+  longitude: -76.82
+  timezone: America/New_York
+
+email:
+  subject_prefix: "[Garden]"
+
+# Heads-up this many days before a logged crop should be ready
+harvest_heads_up_days: 3
+
+# ------------------------------------------------------------
+# FROST / FREEZE  (looks at forecast lows for today + next 3 days)
+# ------------------------------------------------------------
+frost:
+  enabled: true
+  frost_risk_f: 35      # frost can form on plants on clear, calm nights
+  freeze_f: 32
+  hard_freeze_f: 28
+  lookahead_days: 3
+  active_periods:       # only warn when there are tender plants out
+    - {start: "03-01", end: "05-31"}
+    - {start: "09-15", end: "11-30"}
+
+# ------------------------------------------------------------
+# SAP  (black walnut runs on freeze/thaw, like maple)
+# A "run day" = low at or below night_max_f AND high at or above day_min_f
+# ------------------------------------------------------------
+sap:
+  enabled: true
+  tree: black walnut
+  season_start: "12-01"
+  season_end: "03-31"
+  night_max_f: 28
+  day_min_f: 40
+  tap_alert_run_days: 3   # this many run days in the next week = "go tap"
+  spoil_warning_f: 50     # 2+ days this warm = collect/boil fast
+
+# ------------------------------------------------------------
+# PLANTING WINDOWS  (forecast-based; each sends once per year)
+#   soil_min_f  : soil at ~2 in must be at least this for `days` days
+#                 (recent days + next 3 forecast days)
+#   soil_max_f  : soil must be AT MOST this (for fall planting, e.g. garlic)
+#   low_min_f   : every night for the next `lookahead_days` stays this warm
+# Soil numbers are modeled, not measured. If you buy a $10 soil
+# thermometer and it disagrees, nudge these numbers.
+# ------------------------------------------------------------
+planting_windows:
+  - name: Sugar snap peas
+    action: direct sow
+    start: "02-15"
+    end: "04-15"
+    soil_min_f: 40
+    days: 3
+
+  - name: Spinach
+    action: direct sow
+    start: "02-15"
+    end: "04-15"
+    soil_min_f: 40
+    days: 3
+
+  - name: Lettuce and arugula
+    action: direct sow in the shade bed
+    start: "03-01"
+    end: "04-30"
+    soil_min_f: 45
+    days: 3
+
+  - name: Lettuce transplants
+    action: set out under milk-jug cloches (no hard freezes forecast)
+    start: "03-01"
+    end: "04-30"
+    low_min_f: 29
+    lookahead_days: 7
+
+  - name: Cilantro and dill
+    action: direct sow
+    start: "03-15"
+    end: "05-15"
+    soil_min_f: 50
+    days: 3
+
+  - name: Sunflowers
+    action: direct sow
+    start: "04-20"
+    end: "06-15"
+    soil_min_f: 55
+    days: 3
+
+  - name: Beans and corn
+    action: direct sow
+    start: "04-25"
+    end: "06-30"
+    soil_min_f: 60
+    days: 3
+    low_min_f: 48
+    lookahead_days: 7
+
+  - name: Tomatoes
+    action: transplant out
+    start: "04-25"
+    end: "06-15"
+    low_min_f: 50
+    lookahead_days: 7
+
+  - name: Peppers and eggplant
+    action: transplant out (remember 4/21/26 killed the 4/13 transplants)
+    start: "05-01"
+    end: "06-15"
+    low_min_f: 50
+    lookahead_days: 7
+
+  - name: Cucumbers, zucchini, pumpkins
+    action: direct sow (only 1/2 bed of cucumbers!)
+    start: "05-01"
+    end: "06-30"
+    soil_min_f: 65
+    days: 3
+    low_min_f: 50
+    lookahead_days: 7
+
+  - name: Sweet potato slips
+    action: plant in boxes/pots (poor soil is fine)
+    start: "05-10"
+    end: "06-20"
+    soil_min_f: 65
+    days: 3
+    low_min_f: 55
+    lookahead_days: 7
+
+  - name: Garlic
+    action: plant cloves for next summer
+    start: "10-01"
+    end: "11-30"
+    soil_max_f: 55
+    days: 3
+
+# ------------------------------------------------------------
+# CALENDAR REMINDERS  (date-based; each sends once when the window opens)
+# Taken from your seed-starting sheet.
+# ------------------------------------------------------------
+calendar_reminders:
+  - {name: "Onions, broccoli, cardoon, chives", action: "start indoors", start: "02-05", end: "02-15"}
+  - {name: "Rosemary and thyme", action: "start indoors", start: "02-08", end: "02-20"}
+  - {name: "Peppers and eggplant (for ajvar)", action: "start indoors", start: "02-15", end: "03-05"}
+  - {name: "Tomatoes", action: "start indoors (Brandywine: 2 cells, 1 seed each)", start: "03-08", end: "03-20"}
+  - {name: "Basil", action: "start indoors", start: "03-25", end: "04-15"}
+  - {name: "Zucchini", action: "start indoors", start: "04-15", end: "04-25"}
+  - {name: "Leeks (fall crop)", action: "start indoors", start: "05-20", end: "05-31"}
+  - {name: "Collards (fall crop)", action: "start indoors", start: "07-15", end: "08-01"}
+  - {name: "Onions (fall crop)", action: "start indoors", start: "07-20", end: "07-31"}
+  - {name: "Kale (fall crop)", action: "start indoors", start: "07-20", end: "08-20"}
+  - {name: "Beets (fall crop)", action: "direct sow", start: "08-10", end: "08-25"}
+  - {name: "Leaf lettuce (fall crop)", action: "start indoors", start: "08-20", end: "09-05"}
+  - {name: "Radishes (fall crop)", action: "direct sow", start: "08-20", end: "09-10"}
+  - {name: "Spinach (fall crop)", action: "direct sow", start: "09-01", end: "09-20"}
+  - {name: "Cilantro (fall crop)", action: "direct sow", start: "09-01", end: "09-25"}
+  - {name: "Arugula (fall crop)", action: "direct sow", start: "09-01", end: "10-10"}
+  - {name: "Strawberries", action: "mulch with straw after a few nights in the 20s", start: "11-20", end: "12-10"}
