@@ -1,4 +1,4 @@
-# ============================================================
+:# ============================================================
 #  GARDEN ALERT RULES  -  this is the only file you edit.
 #  Dates are "MM-DD". Temperatures are Fahrenheit.
 #  Lines starting with # are notes and are ignored.
@@ -105,18 +105,32 @@ planting_windows:
     low_min_f: 48
     lookahead_days: 7
 
+  - name: Collards (spring)
+    action: direct sow (fall is the main crop; this is a smaller early round)
+    start: "03-15"
+    end: "04-15"
+    soil_min_f: 40
+    days: 3
+
   - name: Tomatoes
-    action: transplant out
-    start: "04-25"
+    action: transplant out (early, mid and late indeterminates all go out together; keep cloches handy)
+    start: "05-01"          # was 04-25; the 4/21/26 freeze says wait
     end: "06-15"
     low_min_f: 50
     lookahead_days: 7
 
-  - name: Peppers and eggplant
+  - name: Peppers
     action: transplant out (remember 4/21/26 killed the 4/13 transplants)
     start: "05-01"
     end: "06-15"
     low_min_f: 50
+    lookahead_days: 7
+
+  - name: Eggplant
+    action: transplant out under floating row cover (flea beetles); needs warm nights
+    start: "05-10"
+    end: "06-10"
+    low_min_f: 55           # eggplant stalls in the cold; peppers can go out at 50
     lookahead_days: 7
 
   - name: Cucumbers, zucchini, pumpkins
@@ -128,8 +142,8 @@ planting_windows:
     low_min_f: 50
     lookahead_days: 7
 
-  - name: Sweet potato slips
-    action: plant in boxes/pots (poor soil is fine)
+  - name: Sweet potato slips (purple)
+    action: plant out, one per 10-gallon pot or in boxes (poor soil is fine)
     start: "05-10"
     end: "06-20"
     soil_min_f: 65
@@ -151,18 +165,27 @@ planting_windows:
 calendar_reminders:
   - {name: "Onions, broccoli, cardoon, chives", action: "start indoors", start: "02-05", end: "02-15"}
   - {name: "Rosemary and thyme", action: "start indoors", start: "02-08", end: "02-20"}
-  - {name: "Peppers and eggplant (for ajvar)", action: "start indoors", start: "02-15", end: "03-05"}
-  - {name: "Tomatoes", action: "start indoors (Brandywine: 2 cells, 1 seed each)", start: "03-08", end: "03-20"}
+  - {name: "Peppers (for ajvar)", action: "start indoors", start: "02-15", end: "03-05"}
+  - {name: "Collards (spring, optional)", action: "start indoors for an early round, transplant out in early April", start: "03-01", end: "03-10"}
+  - {name: "Tomatoes", action: "start indoors (early + mid + late indeterminates; Brandywine: 2 cells, 1 seed each)", start: "03-20", end: "04-01"}
+  - {name: "Eggplant (for ajvar)", action: "start indoors on a heat mat (needs 75F+ to sprout)", start: "03-25", end: "04-05"}
   - {name: "Basil", action: "start indoors", start: "03-25", end: "04-15"}
+  - {name: "Purple sweet potato slips", action: "start slips from market roots (wash off sprout inhibitor, warm spot, takes ~6 weeks)", start: "04-10", end: "04-20"}
   - {name: "Zucchini", action: "start indoors", start: "04-15", end: "04-25"}
+  - {name: "Radishes (flea beetle trap crop)", action: "direct sow near where the eggplant will go", start: "04-20", end: "05-05"}
   - {name: "Leeks (fall crop)", action: "start indoors", start: "05-20", end: "05-31"}
-  - {name: "Collards (fall crop)", action: "start indoors", start: "07-15", end: "08-01"}
+  - {name: "Brussels sprouts (fall crop)", action: "start indoors (Jade Cross, Diablo, Long Island Improved)", start: "05-20", end: "06-01"}
+  - {name: "Brussels sprouts (transplant out)", action: "set out 4-6 week old plants 18-24 in apart, water through summer, row cover for cabbage worms", start: "07-01", end: "07-15"}
+  - {name: "Collards (fall crop)", action: "start indoors", start: "07-01", end: "07-15"}
   - {name: "Onions (fall crop)", action: "start indoors", start: "07-20", end: "07-31"}
+  - {name: "Collards (fall crop, transplant out)", action: "set out seedlings", start: "08-01", end: "08-15"}
   - {name: "Kale (fall crop)", action: "start indoors", start: "07-20", end: "08-20"}
   - {name: "Beets (fall crop)", action: "direct sow", start: "08-10", end: "08-25"}
   - {name: "Leaf lettuce (fall crop)", action: "start indoors", start: "08-20", end: "09-05"}
   - {name: "Radishes (fall crop)", action: "direct sow", start: "08-20", end: "09-10"}
   - {name: "Spinach (fall crop)", action: "direct sow", start: "09-01", end: "09-20"}
   - {name: "Cilantro (fall crop)", action: "direct sow", start: "09-01", end: "09-25"}
+  - {name: "Brussels sprouts (top the plants)", action: "snip the growing tip once the lowest sprouts are about 1/2 inch across", start: "09-10", end: "09-20"}
+  - {name: "Purple sweet potatoes (check and dig)", action: "dig a test hill; harvest before cold nights and before a freeze, then cure ~1 week somewhere warm", start: "09-10", end: "09-30"}
   - {name: "Arugula (fall crop)", action: "direct sow", start: "09-01", end: "10-10"}
   - {name: "Strawberries", action: "mulch with straw after a few nights in the 20s", start: "11-20", end: "12-10"}
