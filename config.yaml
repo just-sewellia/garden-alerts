@@ -1,4 +1,4 @@
-:# ============================================================
+# ============================================================
 #  GARDEN ALERT RULES  -  this is the only file you edit.
 #  Dates are "MM-DD". Temperatures are Fahrenheit.
 #  Lines starting with # are notes and are ignored.
@@ -163,6 +163,9 @@ planting_windows:
 # Taken from your seed-starting sheet.
 # ------------------------------------------------------------
 calendar_reminders:
+  # --- shopping reminders: buy BEFORE the start-indoors window opens ---
+  - {name: "BUY eggplant seed (for ajvar)", action: "order seed now, plus a seedling heat mat and floating row cover (flea beetles); sowing starts 3/25", start: "02-15", end: "03-10"}
+  - {name: "BUY Brussels sprout seed", action: "order Jade Cross, Diablo or Long Island Improved before popular ones sell out; also buy row cover for cabbage worms; sowing starts 5/20", start: "03-15", end: "04-10"}
   - {name: "Onions, broccoli, cardoon, chives", action: "start indoors", start: "02-05", end: "02-15"}
   - {name: "Rosemary and thyme", action: "start indoors", start: "02-08", end: "02-20"}
   - {name: "Peppers (for ajvar)", action: "start indoors", start: "02-15", end: "03-05"}
